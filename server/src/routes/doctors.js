@@ -1,6 +1,13 @@
 const asyncRouter = require('../lib/asyncRouter');
 const supabase = require('../supabaseClient');
 const { getPageRange, sendPage, fetchFullRange } = require('../lib/pagination');
+const {
+  DOCTOR_FIELDS,
+  requestLanguage,
+  applyTranslation,
+  localizeRow,
+  isMissingTranslationsColumn,
+} = require('../lib/localize');
 
 const router = asyncRouter();
 
@@ -34,10 +41,15 @@ router.get('/', async (req, res) => {
   // Takes the range as arguments rather than closing over `from`/`to`:
   // fetchFullRange below needs to build a fresh sub-range query per call,
   // since a Supabase query object can only be awaited once.
-  const buildQuery = (withPriority) => (rangeFrom, rangeTo) => {
+  // Listing cards only show one translatable field, the designation, so only
+  // that one value is pulled out of the translations column (not every
+  // language's full bio for every doctor).
+  const lang = requestLanguage(req);
+  const buildQuery = (withPriority, withTranslation = Boolean(lang)) => (rangeFrom, rangeTo) => {
+    const translated = withTranslation ? `, tr_designation:translations->${lang}->>designation` : '';
     let q = supabase
       .from('doctors')
-      .select(`${LIST_COLUMNS}, hospitals(id, name, slug, city)`, { count: 'exact' });
+      .select(`${LIST_COLUMNS}${translated}, hospitals(id, name, slug, city)`, { count: 'exact' });
     if (withPriority) q = q.order('is_priority', { ascending: false });
     q = q.order(sort, { ascending }).range(rangeFrom, rangeTo);
 
@@ -71,7 +83,17 @@ router.get('/', async (req, res) => {
     result = await fetchFullRange(buildQuery(false), from, to);
   }
 
-  await sendPage(res, result);
+  // Before server/db/translations-schema.sql has run there is no column to
+  // read; serve English rather than fail.
+  if (lang && isMissingTranslationsColumn(result.error)) {
+    result = await fetchFullRange(buildQuery(true, false), from, to);
+  }
+
+  await sendPage(res, result, (rows) =>
+    rows.map(({ tr_designation, ...row }) =>
+      applyTranslation(row, DOCTOR_FIELDS, tr_designation ? { designation: tr_designation } : undefined)
+    )
+  );
 });
 
 // GET /api/doctors/:slug
@@ -86,7 +108,7 @@ router.get('/:slug', async (req, res) => {
     return res.status(404).json({ error: 'Doctor not found' });
   }
 
-  res.json(data);
+  res.json(localizeRow(data, DOCTOR_FIELDS, requestLanguage(req)));
 });
 
 module.exports = router;

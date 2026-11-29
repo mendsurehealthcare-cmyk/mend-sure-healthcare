@@ -35,7 +35,7 @@ function isRangeBeyondEnd(error) {
   that needed to inspect the outcome first (to retry differently, say) can hand
   the result straight over instead of running the query twice.
 */
-async function sendPage(res, query) {
+async function sendPage(res, query, transform = (rows) => rows) {
   const { data, error, count } = await query;
 
   if (error) {
@@ -50,7 +50,7 @@ async function sendPage(res, query) {
   }
 
   res.set('X-Total-Count', String(count ?? data.length));
-  res.json(data);
+  res.json(transform(data));
 }
 
 /*

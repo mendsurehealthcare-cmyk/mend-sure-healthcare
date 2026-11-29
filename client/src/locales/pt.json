@@ -166,6 +166,56 @@
       "body": "Fale agora com um consultor sênior para uma consulta gratuita e uma estimativa de custo personalizada.",
       "book": "Agendar consulta gratuita",
       "talk": "Falar com nossa equipe"
+    },
+    "popular": {
+      "costInr": "Custo na Índia (INR):",
+      "costUsd": "Custo na Índia (USD):",
+      "cta": "Ver tratamento e preços",
+      "heartBypass": {
+        "name": "Cirurgia de bypass cardíaco",
+        "specialty": "Cirurgia cardíaca",
+        "description": "Enxerto de bypass da artéria coronária para restabelecer o fluxo sanguíneo numa artéria do coração bloqueada ou estreitada."
+      },
+      "breastCancer": {
+        "name": "Câncer de mama",
+        "specialty": "Oncologia",
+        "description": "Tratamento multidisciplinar do câncer que combina cirurgia, quimioterapia e radioterapia conforme necessário."
+      },
+      "brainTumour": {
+        "name": "Ressecção de tumor cerebral",
+        "specialty": "Neurocirurgia",
+        "description": "Remoção cirúrgica de um tumor cerebral para aliviar a pressão e interromper a progressão da doença."
+      },
+      "spinalFusion": {
+        "name": "Fusão espinhal",
+        "specialty": "Cirurgia da coluna",
+        "description": "Une permanentemente duas ou mais vértebras para estabilizar a coluna e aliviar a dor crônica."
+      },
+      "kneeReplacement": {
+        "name": "Artroplastia total unilateral do joelho",
+        "specialty": "Ortopedia",
+        "description": "Substitui uma articulação do joelho desgastada ou danificada por um implante protético."
+      },
+      "ivfIcsi": {
+        "name": "FIV com ICSI",
+        "specialty": "FIV",
+        "description": "Fertilização in vitro com injeção intracitoplasmática de espermatozoide para concepção assistida."
+      },
+      "kidneyTransplant": {
+        "name": "Transplante de rim",
+        "specialty": "Transplante de órgãos",
+        "description": "Substitui um rim que falhou por um rim saudável de um doador vivo, geralmente um parente próximo, na doença renal em estágio terminal."
+      },
+      "liverTransplant": {
+        "name": "Transplante de fígado de doador vivo",
+        "specialty": "Transplante de fígado",
+        "description": "Substitui um fígado em falência por uma parte saudável doada por um parente vivo e compatível."
+      },
+      "boneMarrow": {
+        "name": "Transplante autólogo de medula óssea",
+        "specialty": "Medula óssea",
+        "description": "Usa as próprias células-tronco do paciente para restaurar uma medula saudável após tratamento em altas doses."
+      }
     }
   },
   "form": {

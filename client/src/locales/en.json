@@ -166,6 +166,56 @@
       "body": "Speak with a senior patient care advisor now for a free consultation and personalized cost estimate.",
       "book": "Book Free Consultation",
       "talk": "Talk to Our Care Team"
+    },
+    "popular": {
+      "costInr": "Cost in India (INR):",
+      "costUsd": "Cost in India (USD):",
+      "cta": "View Treatment & Pricing",
+      "heartBypass": {
+        "name": "Heart Bypass Surgery",
+        "specialty": "Cardiac Surgery",
+        "description": "Coronary artery bypass grafting to restore blood flow to a blocked or narrowed heart artery."
+      },
+      "breastCancer": {
+        "name": "Breast Cancer",
+        "specialty": "Oncology",
+        "description": "Multidisciplinary cancer treatment combining surgery, chemotherapy, and radiation as needed."
+      },
+      "brainTumour": {
+        "name": "Brain Tumour Resection",
+        "specialty": "Neurosurgery",
+        "description": "Surgical removal of a brain tumour to relieve pressure and halt disease progression."
+      },
+      "spinalFusion": {
+        "name": "Spinal Fusion",
+        "specialty": "Spine Surgery",
+        "description": "Permanently joins two or more vertebrae to stabilise the spine and relieve chronic pain."
+      },
+      "kneeReplacement": {
+        "name": "Unilateral Total Knee Replacement",
+        "specialty": "Orthopedics",
+        "description": "Replaces a single worn or damaged knee joint with a prosthetic implant."
+      },
+      "ivfIcsi": {
+        "name": "IVF with ICSI",
+        "specialty": "IVF",
+        "description": "In-vitro fertilisation with intracytoplasmic sperm injection for assisted conception."
+      },
+      "kidneyTransplant": {
+        "name": "Kidney Transplant",
+        "specialty": "Organ Transplant",
+        "description": "Replaces a failed kidney with a healthy one from a living donor, typically a close relative, for end-stage kidney disease."
+      },
+      "liverTransplant": {
+        "name": "Living Donor Liver Transplant",
+        "specialty": "Liver Transplant",
+        "description": "Replaces a failing liver with a healthy portion donated by a living, matched relative."
+      },
+      "boneMarrow": {
+        "name": "Autologous Bone Marrow Transplant",
+        "specialty": "Bone Marrow",
+        "description": "Uses a patient's own stem cells to restore healthy marrow after high-dose treatment."
+      }
     }
   },
   "form": {

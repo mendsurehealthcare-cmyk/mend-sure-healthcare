@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useApi } from '../lib/useApi';
 import Button from '../components/Button';
 import Icon from '../components/Icon';
+import BarSelect from '../components/BarSelect';
 import PageHero from '../components/PageHero';
 import TreatmentCard from '../components/TreatmentCard';
 import CardiacSurgeryCostGuide from '../components/CardiacSurgeryCostGuide';
@@ -306,40 +307,52 @@ export default function Treatments() {
         }
       />
 
-      {/* Sticky filter bar — offset matches the fixed header height in Layout */}
-      <div className="sticky top-[88px] z-40 bg-surface/90 px-space-md py-space-md shadow-sm backdrop-blur-xl sm:px-space-2xl">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-space-md">
-          <div className="no-scrollbar flex items-center gap-space-sm overflow-x-auto py-space-2xs">
-            {specialties.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setSpecialty(item)}
-                className={`rounded-lg px-space-md py-space-xs text-label-md whitespace-nowrap transition-all ${
-                  specialty === item
-                    ? 'bg-primary text-on-primary'
-                    : 'bg-surface-container text-on-surface hover:bg-surface-container-high'
-                }`}
-              >
-                {item === 'All' ? 'All Specialties' : item}
-              </button>
-            ))}
-          </div>
-
-          <div className="relative w-full md:w-72">
-            <Icon
-              name="search"
-              className="pointer-events-none absolute top-1/2 left-space-md -translate-y-1/2 !text-[20px] text-outline"
+      {/* Filter bar — the same dark search bar as the "Best Hospitals for…"
+          page: a specialty dropdown and a free-text search, both applied as
+          they change; the Search button jumps down to the results. */}
+      <div className="bg-surface-container-low px-space-md py-space-xl sm:px-space-2xl">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            document.getElementById('treatments-grid')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          className="mx-auto flex max-w-7xl flex-col gap-space-sm rounded-xl bg-primary p-space-md shadow-lg md:flex-row md:items-stretch"
+        >
+          <div className="flex flex-1 flex-col divide-y divide-outline-variant/30 rounded-lg md:flex-row md:divide-y-0">
+            <BarSelect
+              id="treatments-specialty"
+              label="Specialty"
+              icon="medical_services"
+              value={specialty}
+              onChange={setSpecialty}
+              options={specialties.map((item) => ({
+                value: item,
+                label: item === 'All' ? 'All Specialties' : item,
+              }))}
             />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search conditions or treatments..."
-              className="w-full rounded-lg bg-surface-container-lowest py-space-xs pr-space-md pl-12 text-body-md text-on-surface transition-all focus:ring-2 focus:ring-secondary focus:outline-none"
-            />
+            <div className="relative flex flex-1 items-center gap-space-xs border-outline-variant/30 bg-surface-container-lowest px-space-md last:rounded-b-lg md:border-l md:last:rounded-r-lg md:last:rounded-bl-none">
+              <Icon name="search" className="!text-[20px] text-secondary" />
+              <label htmlFor="treatments-query" className="sr-only">
+                Search conditions or treatments
+              </label>
+              <input
+                id="treatments-query"
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search conditions or treatments..."
+                className="h-full w-full bg-transparent py-space-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none"
+              />
+            </div>
           </div>
-        </div>
+          <button
+            type="submit"
+            className="flex items-center justify-center gap-space-xs rounded-lg bg-secondary px-space-2xl py-space-sm text-label-md font-semibold text-on-secondary transition-colors hover:bg-secondary-fixed-dim hover:text-on-secondary-fixed"
+          >
+            <Icon name="search" className="!text-[20px]" />
+            Search
+          </button>
+        </form>
       </div>
 
       {/*

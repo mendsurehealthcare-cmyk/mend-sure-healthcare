@@ -300,29 +300,37 @@ export default function Home() {
                       <Icon name={treatment.icon || specialtyIcon(treatment.specialty)} className="!text-[24px]" />
                     </div>
                     <div>
-                      <h3 className="text-headline-sm text-on-surface">{treatment.name}</h3>
-                      <p className="text-body-sm text-on-surface-variant">{treatment.specialty}</p>
+                      <h3 className="text-headline-sm text-on-surface">
+                        {t(`home.popular.${treatment.key}.name`, treatment.name)}
+                      </h3>
+                      <p className="text-body-sm text-on-surface-variant">
+                        {t(`home.popular.${treatment.key}.specialty`, treatment.specialty)}
+                      </p>
                     </div>
                   </div>
 
                   <p className="mb-space-md line-clamp-2 text-body-md text-on-surface-variant">
-                    {treatment.description}
+                    {t(`home.popular.${treatment.key}.description`, treatment.description)}
                   </p>
 
                   <div className="mb-space-lg space-y-space-xs rounded-lg bg-surface-container-low p-space-md">
-                    <div className="flex items-center justify-between text-body-sm">
-                      <span className="font-medium text-on-surface-variant">Cost in India (INR):</span>
+                    <div className="flex items-center justify-between gap-space-sm text-body-sm">
+                      <span className="font-medium text-on-surface-variant">
+                        {t('home.popular.costInr', 'Cost in India (INR):')}
+                      </span>
                       <span className="font-semibold text-on-surface">{treatment.inr}</span>
                     </div>
-                    <div className="flex items-center justify-between text-body-sm">
-                      <span className="font-medium text-on-surface-variant">Cost in India (USD):</span>
+                    <div className="flex items-center justify-between gap-space-sm text-body-sm">
+                      <span className="font-medium text-on-surface-variant">
+                        {t('home.popular.costUsd', 'Cost in India (USD):')}
+                      </span>
                       <span className="font-semibold text-on-surface">{treatment.usd}</span>
                     </div>
                   </div>
                 </div>
 
                 <span className="flex w-full items-center justify-center gap-space-xs rounded-lg bg-secondary px-space-md py-space-sm text-label-md text-on-secondary shadow-sm transition-colors group-hover:bg-secondary-fixed-dim group-hover:text-on-secondary-fixed">
-                  View Treatment &amp; Pricing
+                  {t('home.popular.cta', 'View Treatment & Pricing')}
                   <Icon name="arrow_forward" className="!text-[18px]" />
                 </span>
               </Link>

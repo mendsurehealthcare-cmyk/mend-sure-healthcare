@@ -156,6 +156,56 @@
       "body": "Habla ahora con un asesor sénior de atención al paciente para una consulta gratuita y una estimación de coste personalizada.",
       "book": "Reservar consulta gratuita",
       "talk": "Habla con nuestro equipo"
+    },
+    "popular": {
+      "costInr": "Costo en India (INR):",
+      "costUsd": "Costo en India (USD):",
+      "cta": "Ver tratamiento y precios",
+      "heartBypass": {
+        "name": "Cirugía de bypass cardíaco",
+        "specialty": "Cirugía cardíaca",
+        "description": "Injerto de bypass de arteria coronaria para restablecer el flujo sanguíneo en una arteria del corazón bloqueada o estrechada."
+      },
+      "breastCancer": {
+        "name": "Cáncer de mama",
+        "specialty": "Oncología",
+        "description": "Tratamiento multidisciplinario del cáncer que combina cirugía, quimioterapia y radioterapia según sea necesario."
+      },
+      "brainTumour": {
+        "name": "Resección de tumor cerebral",
+        "specialty": "Neurocirugía",
+        "description": "Extirpación quirúrgica de un tumor cerebral para aliviar la presión y detener el avance de la enfermedad."
+      },
+      "spinalFusion": {
+        "name": "Fusión espinal",
+        "specialty": "Cirugía de columna",
+        "description": "Une de forma permanente dos o más vértebras para estabilizar la columna y aliviar el dolor crónico."
+      },
+      "kneeReplacement": {
+        "name": "Reemplazo total de rodilla unilateral",
+        "specialty": "Ortopedia",
+        "description": "Sustituye una articulación de rodilla desgastada o dañada por un implante protésico."
+      },
+      "ivfIcsi": {
+        "name": "FIV con ICSI",
+        "specialty": "FIV",
+        "description": "Fecundación in vitro con inyección intracitoplasmática de espermatozoides para la concepción asistida."
+      },
+      "kidneyTransplant": {
+        "name": "Trasplante de riñón",
+        "specialty": "Trasplante de órganos",
+        "description": "Sustituye un riñón que ha fallado por uno sano de un donante vivo, normalmente un familiar cercano, en la enfermedad renal terminal."
+      },
+      "liverTransplant": {
+        "name": "Trasplante de hígado de donante vivo",
+        "specialty": "Trasplante de hígado",
+        "description": "Sustituye un hígado que falla por una porción sana donada por un familiar vivo y compatible."
+      },
+      "boneMarrow": {
+        "name": "Trasplante autólogo de médula ósea",
+        "specialty": "Médula ósea",
+        "description": "Utiliza las propias células madre del paciente para restablecer una médula sana tras un tratamiento de dosis altas."
+      }
     }
   },
   "form": {

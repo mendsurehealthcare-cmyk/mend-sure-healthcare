@@ -156,6 +156,56 @@
       "body": "Échangez dès maintenant avec un conseiller senior pour une consultation gratuite et une estimation de coût personnalisée.",
       "book": "Réserver une consultation gratuite",
       "talk": "Parler à notre équipe"
+    },
+    "popular": {
+      "costInr": "Coût en Inde (INR) :",
+      "costUsd": "Coût en Inde (USD) :",
+      "cta": "Voir le traitement et les prix",
+      "heartBypass": {
+        "name": "Pontage coronarien",
+        "specialty": "Chirurgie cardiaque",
+        "description": "Pontage aorto-coronarien pour rétablir la circulation sanguine dans une artère du cœur bouchée ou rétrécie."
+      },
+      "breastCancer": {
+        "name": "Cancer du sein",
+        "specialty": "Oncologie",
+        "description": "Traitement multidisciplinaire du cancer associant chirurgie, chimiothérapie et radiothérapie selon les besoins."
+      },
+      "brainTumour": {
+        "name": "Résection de tumeur cérébrale",
+        "specialty": "Neurochirurgie",
+        "description": "Ablation chirurgicale d’une tumeur cérébrale pour soulager la pression et stopper l’évolution de la maladie."
+      },
+      "spinalFusion": {
+        "name": "Arthrodèse vertébrale",
+        "specialty": "Chirurgie du rachis",
+        "description": "Soude définitivement deux vertèbres ou plus pour stabiliser la colonne et soulager la douleur chronique."
+      },
+      "kneeReplacement": {
+        "name": "Prothèse totale de genou unilatérale",
+        "specialty": "Orthopédie",
+        "description": "Remplace une articulation du genou usée ou abîmée par un implant prothétique."
+      },
+      "ivfIcsi": {
+        "name": "FIV avec ICSI",
+        "specialty": "FIV",
+        "description": "Fécondation in vitro avec injection intracytoplasmique de spermatozoïde pour une procréation assistée."
+      },
+      "kidneyTransplant": {
+        "name": "Greffe de rein",
+        "specialty": "Transplantation d’organes",
+        "description": "Remplace un rein défaillant par un rein sain provenant d’un donneur vivant, généralement un proche parent, en cas d’insuffisance rénale terminale."
+      },
+      "liverTransplant": {
+        "name": "Greffe de foie à partir d’un donneur vivant",
+        "specialty": "Greffe de foie",
+        "description": "Remplace un foie défaillant par une partie saine donnée par un parent vivant compatible."
+      },
+      "boneMarrow": {
+        "name": "Greffe autologue de moelle osseuse",
+        "specialty": "Moelle osseuse",
+        "description": "Utilise les propres cellules souches du patient pour restaurer une moelle saine après un traitement à haute dose."
+      }
     }
   },
   "form": {

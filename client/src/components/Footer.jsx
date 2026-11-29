@@ -13,14 +13,14 @@ export default function Footer() {
     <footer className="w-full border-t border-outline-variant/20 bg-surface-container-low py-space-2xl">
       <div className="mx-auto mb-space-xl grid max-w-7xl grid-cols-1 gap-space-xl px-space-md sm:grid-cols-2 sm:px-space-xl lg:grid-cols-3">
         <div>
-          {/* The footer sits on a light surface, so the full stacked lockup —
-              navy wordmark and all — is legible here as-is. */}
+          {/* Same horizontal lockup as the header; the footer's light surface
+              keeps the navy wordmark legible. */}
           <img
-            src="/logo-lockup.png"
-            alt="Mendsure Healthcare Services"
-            width="720"
-            height="572"
-            className="mb-space-md h-auto w-40"
+            src="/logo-horizontal.png"
+            alt="Mendsure Healthcare"
+            width="1200"
+            height="363"
+            className="mb-space-md h-auto w-56"
           />
           <p className="mb-space-md text-body-sm text-on-surface-variant">
             {t('footer.tagline')}
@@ -68,7 +68,7 @@ export default function Footer() {
           <h4 className="mb-space-md text-label-md font-bold text-on-surface">{t('footer.contact')}</h4>
 
           {/* not-italic because browsers italicise <address> by default. */}
-          <address className="space-y-space-md text-body-sm text-on-surface-variant not-italic">
+          <address className="space-y-space-xs text-body-sm text-on-surface-variant not-italic">
             <div className="flex items-start gap-space-xs">
               <Icon name="location_on" className="mt-0.5 !text-[18px] shrink-0 text-secondary" />
               <span>

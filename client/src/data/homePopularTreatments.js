@@ -46,6 +46,7 @@ function findRow(specialty, name) {
 
 export const HOME_POPULAR_TREATMENTS = [
   {
+    key: 'heartBypass',
     name: 'Heart Bypass Surgery',
     specialty: CARDIAC_SURGERY_SPECIALTY,
     description: 'Coronary artery bypass grafting to restore blood flow to a blocked or narrowed heart artery.',
@@ -56,6 +57,7 @@ export const HOME_POPULAR_TREATMENTS = [
     usd: '$5,000',
   },
   {
+    key: 'breastCancer',
     name: 'Breast Cancer',
     specialty: 'Oncology',
     description: 'Multidisciplinary cancer treatment combining surgery, chemotherapy, and radiation as needed.',
@@ -63,6 +65,7 @@ export const HOME_POPULAR_TREATMENTS = [
     ...findRow('Oncology', 'Breast Cancer'),
   },
   {
+    key: 'brainTumour',
     name: 'Brain Tumour Resection',
     specialty: 'Neurosurgery',
     description: 'Surgical removal of a brain tumour to relieve pressure and halt disease progression.',
@@ -70,6 +73,7 @@ export const HOME_POPULAR_TREATMENTS = [
     ...findRow('Neurosurgery', 'Brain Tumour Resection'),
   },
   {
+    key: 'spinalFusion',
     name: 'Spinal Fusion',
     specialty: 'Spine Surgery',
     description: 'Permanently joins two or more vertebrae to stabilise the spine and relieve chronic pain.',
@@ -77,6 +81,7 @@ export const HOME_POPULAR_TREATMENTS = [
     ...findRow('Spine Surgery', 'Spinal Fusion'),
   },
   {
+    key: 'kneeReplacement',
     name: 'Unilateral Total Knee Replacement',
     specialty: 'Orthopedics',
     description: 'Replaces a single worn or damaged knee joint with a prosthetic implant.',
@@ -84,6 +89,7 @@ export const HOME_POPULAR_TREATMENTS = [
     ...findRow('Orthopedics', 'Unilateral Total Knee Replacement'),
   },
   {
+    key: 'ivfIcsi',
     name: 'IVF with ICSI',
     specialty: 'IVF',
     description: 'In-vitro fertilisation with intracytoplasmic sperm injection for assisted conception.',
@@ -98,6 +104,7 @@ export const HOME_POPULAR_TREATMENTS = [
   // Nov 2026) for a living-donor transplant package, not a Mend Sure quote —
   // replace with Mend Sure's own figures when available.
   {
+    key: 'kidneyTransplant',
     name: 'Kidney Transplant',
     specialty: 'Organ Transplant',
     icon: 'nephrology',
@@ -108,6 +115,7 @@ export const HOME_POPULAR_TREATMENTS = [
     usd: '$6,500 – 13,500',
   },
   {
+    key: 'liverTransplant',
     name: 'Living Donor Liver Transplant',
     specialty: 'Liver Transplant',
     description: 'Replaces a failing liver with a healthy portion donated by a living, matched relative.',
@@ -115,6 +123,7 @@ export const HOME_POPULAR_TREATMENTS = [
     ...findRow('Liver Transplant', 'Living Donor Transplant'),
   },
   {
+    key: 'boneMarrow',
     name: 'Autologous Bone Marrow Transplant',
     specialty: 'Bone Marrow',
     description: "Uses a patient's own stem cells to restore healthy marrow after high-dose treatment.",

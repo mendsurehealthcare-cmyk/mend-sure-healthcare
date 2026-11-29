@@ -166,6 +166,56 @@
       "body": "Bepul konsultatsiya va shaxsiy narx hisob-kitobi uchun hoziroq katta maslahatchi bilan gaplashing.",
       "book": "Bepul konsultatsiyaga yozilish",
       "talk": "Jamoamiz bilan gaplashish"
+    },
+    "popular": {
+      "costInr": "Hindistondagi narxi (INR):",
+      "costUsd": "Hindistondagi narxi (USD):",
+      "cta": "Davolash va narxlarni ko‘rish",
+      "heartBypass": {
+        "name": "Yurak shuntlash jarrohligi",
+        "specialty": "Yurak jarrohligi",
+        "description": "Tiqilib qolgan yoki torayib qolgan yurak arteriyasida qon oqimini tiklash uchun koronar arteriyani shuntlash."
+      },
+      "breastCancer": {
+        "name": "Ko‘krak saratoni",
+        "specialty": "Onkologiya",
+        "description": "Zarurat bo‘yicha jarrohlik, kimyoterapiya va nur terapiyasini birlashtirgan ko‘p tarmoqli saraton davosi."
+      },
+      "brainTumour": {
+        "name": "Miya o‘simtasini olib tashlash",
+        "specialty": "Neyroxirurgiya",
+        "description": "Bosimni kamaytirish va kasallik rivojini to‘xtatish uchun miya o‘simtasini jarrohlik yo‘li bilan olib tashlash."
+      },
+      "spinalFusion": {
+        "name": "Umurtqalarni biriktirish (spondilodez)",
+        "specialty": "Umurtqa pog‘onasi jarrohligi",
+        "description": "Umurtqa pog‘onasini barqarorlashtirish va surunkali og‘riqni kamaytirish uchun ikki yoki undan ortiq umurtqani doimiy biriktirish."
+      },
+      "kneeReplacement": {
+        "name": "Bir tomonlama to‘liq tizza endoprotezlash",
+        "specialty": "Ortopediya",
+        "description": "Yeyilgan yoki shikastlangan bitta tizza bo‘g‘imini protez implant bilan almashtirish."
+      },
+      "ivfIcsi": {
+        "name": "ICSI bilan EKU",
+        "specialty": "EKU (IVF)",
+        "description": "Yordamchi homiladorlik uchun spermatozoidni sitoplazma ichiga yuborish bilan in vitro urug‘lantirish."
+      },
+      "kidneyTransplant": {
+        "name": "Buyrak transplantatsiyasi",
+        "specialty": "A’zolar transplantatsiyasi",
+        "description": "Buyrak kasalligining so‘nggi bosqichida ishdan chiqqan buyrakni tirik donor, odatda yaqin qarindoshning sog‘lom buyragi bilan almashtirish."
+      },
+      "liverTransplant": {
+        "name": "Tirik donordan jigar transplantatsiyasi",
+        "specialty": "Jigar transplantatsiyasi",
+        "description": "Ishdan chiqayotgan jigarni tirik, mos keladigan qarindosh hadya qilgan sog‘lom qism bilan almashtirish."
+      },
+      "boneMarrow": {
+        "name": "Autologik suyak iligi transplantatsiyasi",
+        "specialty": "Suyak iligi",
+        "description": "Yuqori dozali davolashdan so‘ng sog‘lom ilikni tiklash uchun bemorning o‘z ildiz hujayralaridan foydalanish."
+      }
     }
   },
   "form": {

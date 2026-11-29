@@ -257,27 +257,16 @@ export default function Navbar() {
       </div>
 
       <div className="mx-auto flex h-space-3xl max-w-7xl items-center justify-between px-space-md sm:px-space-xl">
-        {/* The roundel is decorative here — the wordmark beside it already
-            names the link, so alt="" avoids a screen reader saying it twice.
-            The stacked master lockup is too tall for a 64px bar, so the
-            wordmark is set in type rather than used as an image. */}
-        <NavLink to="/" className="flex shrink-0 items-center gap-space-sm">
-          <img src="/logo-mark.png" alt="" className="h-10 w-10 shrink-0" />
-          {/* "MENDSURE" sets the natural width of this stack (it's the one
-              line that can't stretch or shrink). The subtitle is split into
-              its two words and laid out with justify-between rather than
-              given a fixed tracking value, so it's stretched to exactly that
-              same width by the browser — not just close via a hand-tuned
-              letter-spacing guess. */}
-          <span className="inline-flex flex-col justify-center leading-none">
-            <span className="text-headline-sm font-extrabold tracking-tight whitespace-nowrap text-primary">
-              MENDSURE
-            </span>
-            <span className="mt-space-3xs flex justify-between text-[9px] font-semibold text-secondary">
-              <span>HEALTHCARE</span>
-              <span>SERVICES</span>
-            </span>
-          </span>
+        {/* The horizontal "MENDSURE HEALTHCARE" lockup (roundel + wordmark
+            in one image, transparent background), sized to the 64px bar. */}
+        <NavLink to="/" className="flex shrink-0 items-center">
+          <img
+            src="/logo-horizontal.png"
+            alt="Mendsure Healthcare"
+            width="1200"
+            height="363"
+            className="h-11 w-auto shrink-0"
+          />
         </NavLink>
 
         {/* The full desktop treatment (nav links, book-consultation, login/

@@ -235,23 +235,29 @@ export default function Home() {
             subtitle={t('home.specialties.subtitle')}
           />
 
-          <div className="grid grid-cols-1 gap-space-lg sm:grid-cols-2 lg:grid-cols-3">
+          {/* Compact horizontal tiles: icon, name and a small "Explore" link,
+              with a teal accent bar that slides in on hover. */}
+          <div className="grid grid-cols-1 gap-space-sm sm:grid-cols-2 lg:grid-cols-3">
             {specialties.map((specialty) => (
               <Link
                 key={specialty}
                 to={`/treatments?specialty=${encodeURIComponent(specialty)}`}
-                className="group cursor-pointer rounded-xl bg-surface-container-lowest p-space-lg shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group relative flex items-center gap-space-md overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest px-space-md py-space-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-secondary/40 hover:shadow-lg"
               >
-                <div className="mb-space-md flex h-12 w-12 items-center justify-center rounded-lg bg-primary-fixed text-primary transition-colors group-hover:bg-secondary group-hover:text-on-secondary">
-                  <Icon name={specialtyIcon(specialty)} className="!text-[24px]" />
+                <span className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-secondary transition-transform duration-300 group-hover:scale-y-100" />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary-fixed to-secondary/20 text-primary transition-colors duration-300 group-hover:from-secondary group-hover:to-secondary group-hover:text-on-secondary">
+                  <Icon name={specialtyIcon(specialty)} className="!text-[22px]" />
                 </div>
-                <h3 className="mb-space-2xs text-headline-sm font-bold text-primary">{specialty}</h3>
-                <p className="mb-space-md text-body-sm text-on-surface-variant">
-                  {t('home.specialties.cardText')}
-                </p>
-                <span className="flex items-center gap-space-3xs text-label-sm font-semibold text-secondary">
-                  {t('common.exploreTreatments')} <Icon name="chevron_right" className="!text-[16px]" />
-                </span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate text-body-lg font-bold text-primary">{specialty}</h3>
+                  <span className="text-label-sm font-medium text-secondary">
+                    {t('common.exploreTreatments')}
+                  </span>
+                </div>
+                <Icon
+                  name="arrow_forward"
+                  className="!text-[20px] shrink-0 text-on-surface-variant transition-all duration-300 group-hover:translate-x-1 group-hover:text-secondary"
+                />
               </Link>
             ))}
           </div>

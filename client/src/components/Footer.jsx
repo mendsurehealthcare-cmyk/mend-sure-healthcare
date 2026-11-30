@@ -98,18 +98,6 @@ export default function Footer() {
                 {COMPANY.email}
               </a>
             </div>
-
-            <div className="flex items-start gap-space-xs">
-              <Icon name="language" className="mt-0.5 !text-[18px] shrink-0 text-secondary" />
-              <a
-                href={COMPANY.website.href}
-                target="_blank"
-                rel="noreferrer noopener"
-                className={`break-all ${linkClasses}`}
-              >
-                {COMPANY.website.label}
-              </a>
-            </div>
           </address>
         </div>
       </div>

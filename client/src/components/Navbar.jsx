@@ -5,45 +5,41 @@ import { useAuth } from '../context/useAuth';
 import { ALL_GUIDE_SPECIALTIES } from '../data/treatmentCostGuides';
 import { slugify } from '../lib/slug';
 import { specialtyIcon } from '../lib/specialtyIcons';
+import { MAIN_DEPARTMENTS, departmentDoctorDepartments } from '../lib/treatmentHospitals';
 import Icon from './Icon';
 import LanguageSwitcher from './LanguageSwitcher';
 
-// Hospitals, Doctors and Cost all drop down every treatment specialty the site has
-// a guide for (ALL_GUIDE_SPECIALTIES); each link's `menuLink` decides where a
-// picked treatment goes.
+// Hospitals, Doctors and Cost all drop down every main department
+// (MAIN_DEPARTMENTS, the search bar's list); each link's `menuLink` decides
+// where a picked department goes.
 //
 // Hospitals: the list of hospitals offering that treatment.
 const hospitalsLink = (specialty) => `/hospitals/treatment/${slugify(specialty)}`;
 
-// A treatment's guide page — the fallback for Doctors (see below).
-const treatmentLink = (specialty) => `/treatments?specialty=${encodeURIComponent(specialty)}`;
+// Doctors: the directory filtered to the department's `department` values.
+function doctorsLink(department) {
+  const params = new URLSearchParams();
+  for (const value of departmentDoctorDepartments(department)) params.append('department', value);
+  const qs = params.toString();
+  return qs ? `/doctors?${qs}` : '/doctors';
+}
 
-// Doctors: the doctor directory files doctors under its own care categories,
-// not the treatment names — the same mapping the treatment guides use (see
-// ARTICLE_GUIDES in Treatments.jsx).
-//
-// Bone Marrow, Gynaecology and IVF have no category of their own in the
-// directory (BMT doctors and gynaecologists are filed under Oncology Care and
-// picked out by slug; there's no fertility specialist yet), so those fall
-// back to their treatment guide, whose doctors section is built for that.
-const DOCTOR_SPECIALTY_FOR_TREATMENT = {
-  'Cardiac Surgery': 'Cardiac Care',
-  Oncology: 'Oncology Care',
-  Neurosurgery: 'Neurosurgery',
+// Cost: price tables exist per treatment guide, not per department, so each
+// department jumps to its matching guide's section on the Cost page (ids as
+// Cost.jsx gives them), or to the top of the page when it has none.
+const COST_GUIDE_FOR_DEPARTMENT = {
+  'Cardiology and Cardiac Surgery': 'Cardiac Surgery',
+  'Neurology and Neurosurgery': 'Neurosurgery',
+  'Oncology and Oncology Surgery': 'Oncology',
+  'Orthopedics and Joint Replacement': 'Orthopedics',
   'Spine Surgery': 'Spine Surgery',
-  Orthopedics: 'Orthopaedic Care',
-  'Liver Transplant': 'Liver Transplant',
+  'Organ Transplant': 'Liver Transplant',
+  'IVF and Infertility': 'IVF',
+  'Gynaecology and Obstetrics': 'Gynaecology',
 };
-
-// Cost: jumps to that specialty's price tables on the Cost page — the ids are
-// the ones Cost.jsx gives each section.
-const costLink = (specialty) => `/cost#cost-${slugify(specialty)}`;
-
-function doctorsLink(specialty) {
-  const doctorSpecialty = DOCTOR_SPECIALTY_FOR_TREATMENT[specialty];
-  return doctorSpecialty
-    ? `/doctors?specialty=${encodeURIComponent(doctorSpecialty)}`
-    : treatmentLink(specialty);
+function costLink(department) {
+  const guide = COST_GUIDE_FOR_DEPARTMENT[department];
+  return guide && ALL_GUIDE_SPECIALTIES.includes(guide) ? `/cost#cost-${slugify(guide)}` : '/cost';
 }
 
 // labelKey rather than a literal: the label is resolved at render time so it
@@ -108,8 +104,8 @@ function TreatmentsMenuItem({ menuLink, ...props }) {
       </div>
 
       <div className="invisible absolute top-full left-0 z-50 pt-space-xs opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-        <ul className="w-72 overflow-hidden rounded-xl bg-surface-container-lowest py-space-xs shadow-xl">
-          {ALL_GUIDE_SPECIALTIES.map((specialty) => (
+        <ul className="max-h-[70vh] w-80 overflow-y-auto rounded-xl bg-surface-container-lowest py-space-xs shadow-xl">
+          {MAIN_DEPARTMENTS.map((specialty) => (
             <li key={specialty}>
               <Link
                 to={menuLink(specialty)}
@@ -350,7 +346,7 @@ export default function Navbar() {
               <NavItem {...link} onClick={() => setMenuOpen(false)} />
               {menuLink && (
                 <div className="ml-space-md flex flex-col border-l border-outline-variant/30 pl-space-sm">
-                  {ALL_GUIDE_SPECIALTIES.map((specialty) => (
+                  {MAIN_DEPARTMENTS.map((specialty) => (
                     <Link
                       key={specialty}
                       to={menuLink(specialty)}

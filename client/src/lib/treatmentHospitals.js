@@ -119,6 +119,15 @@ for (const subs of Object.values(SUB_DEPARTMENTS)) {
 
 export const SEARCH_DEPARTMENTS = Object.keys(DEPARTMENT_DOCTORS);
 
+// The main departments only (no sub-departments), in display order — the
+// list the navbar's Hospitals / Doctors / Cost menus show.
+export const MAIN_DEPARTMENTS = SEARCH_DEPARTMENTS.filter(
+  (name) => !Object.values(SUB_DEPARTMENTS).some((subs) => name in subs)
+);
+
+// A department's doctor-directory `department` values (for /doctors links).
+export const departmentDoctorDepartments = (name) => DEPARTMENT_DOCTORS[name]?.departments || [];
+
 // The dropdown's rows in display order: each main department (with
 // `subCount` when it has sub-departments), followed by its sub-departments,
 // which carry the `parent` they belong to so the dropdown can reveal them

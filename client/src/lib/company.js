@@ -2,8 +2,11 @@
 // points, so the footer, the contact page, and any future "call us" block
 // can't drift apart.
 export const COMPANY = {
-  legalName: 'Mendsure Healthcare Services Private Limited',
-  addressLines: ['Shaheen Bagh, Abul Fazal Enclave-II, Jamia Nagar, New Delhi - 110025'],
+  legalName: 'Mendsure Healthcare Services Private. Limited',
+  addressLines: [
+    'E-244, Shaheen Bagh, Abul Fazal Enclave – II',
+    'Jamia Nagar Okhla, New Delhi – 110025',
+  ],
 
   // `tel:` hrefs must carry no spaces or punctuation; the label is what people
   // read, the href is what the dialer gets. Every connection point — calls,

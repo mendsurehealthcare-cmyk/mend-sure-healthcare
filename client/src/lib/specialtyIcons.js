@@ -38,6 +38,28 @@ const SPECIALTY_ICONS = {
   Rheumatology: 'orthopedics',
   Gynaecology: 'female',
   'Peripheral Vascular': 'vital_signs',
+
+  // Departments listed in the navbar menus and the search bar.
+  'Cardiology and Cardiac Surgery': 'cardiology',
+  'Paediatric Cardiology and Cardiac Surgery': 'cardiology',
+  'Cosmetic and Plastic Surgery': 'face',
+  'ENT Surgery': 'hearing',
+  Pulmonology: 'pulmonology',
+  Urology: 'nephrology',
+  'Neurology and Neurosurgery': 'neurology',
+  Haematology: 'bloodtype',
+  'Oncology and Oncology Surgery': 'oncology',
+  'Orthopedics and Joint Replacement': 'orthopedics',
+  'Vascular Surgery': 'vital_signs',
+  'Organ Transplant': 'biotech',
+  'Eye Treatment and Surgery': 'visibility',
+  'IVF and Infertility': 'child_care',
+  'Gynaecology and Obstetrics': 'female',
+  Dermatology: 'dermatology',
+  Endocrinology: 'glucose',
+  'Dental Treatment': 'dentistry',
+  Hepatology: 'gastroenterology',
+  'Pediatrics and Pediatric Surgery': 'child_care',
 };
 
 export function specialtyIcon(specialty) {

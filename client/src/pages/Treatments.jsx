@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { SEARCH_DEPARTMENT_OPTIONS, treatmentSlug } from '../lib/treatmentHospitals';
 import { useTranslation } from 'react-i18next';
 import { useApi } from '../lib/useApi';
 import Button from '../components/Button';
@@ -201,6 +202,8 @@ const STATIC_GUIDE_SPECIALTIES = Object.keys(TREATMENT_COST_GUIDES);
 // site's specialties (see the same note on the home page's specialty grid in
 // Home.jsx). Excluded by name rather than by emptying the treatments table,
 // since the table itself isn't ours to clear out from here.
+const DEPT_PREFIX = 'dept:';
+
 const LEGACY_PLACEHOLDER_SPECIALTIES = new Set(['Bariatric Surgery', 'Dental', 'Transplant']);
 
 // Maps the triage picker's symptom areas onto the specialty names used in the
@@ -217,6 +220,7 @@ export default function Treatments() {
   const { t } = useTranslation();
   const { data: treatments, loading, error } = useApi('/treatments');
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const specialtyParam = searchParams.get('specialty') || 'All';
   const [specialty, setSpecialty] = useState(specialtyParam);
 
@@ -324,11 +328,28 @@ export default function Treatments() {
               label="Specialty"
               icon="medical_services"
               value={specialty}
-              onChange={setSpecialty}
-              options={specialties.map((item) => ({
-                value: item,
-                label: item === 'All' ? 'All Specialties' : item,
-              }))}
+              onChange={(value) => {
+                // Departments have no guide on this page — they open that
+                // department's hospitals list instead.
+                if (value.startsWith(DEPT_PREFIX)) {
+                  navigate(`/hospitals/treatment/${treatmentSlug(value.slice(DEPT_PREFIX.length))}`);
+                } else {
+                  setSpecialty(value);
+                }
+              }}
+              options={[
+                ...specialties.map((item) => ({
+                  value: item,
+                  label: item === 'All' ? 'All Specialties' : item,
+                })),
+                // Prefixed so names shared with a guide (e.g. Spine Surgery)
+                // stay distinct rows.
+                ...SEARCH_DEPARTMENT_OPTIONS.map((option) => ({
+                  ...option,
+                  value: DEPT_PREFIX + option.value,
+                  parent: option.parent && DEPT_PREFIX + option.parent,
+                })),
+              ]}
             />
             <div className="relative flex flex-1 items-center gap-space-xs border-outline-variant/30 bg-surface-container-lowest px-space-md last:rounded-b-lg md:border-l md:last:rounded-r-lg md:last:rounded-bl-none">
               <Icon name="search" className="!text-[20px] text-secondary" />

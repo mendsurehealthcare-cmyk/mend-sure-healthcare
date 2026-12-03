@@ -82,7 +82,7 @@ export default function Footer() {
             </div>
 
             <div className="flex items-start gap-space-xs">
-              <Icon name="smartphone" className="mt-0.5 !text-[18px] shrink-0 text-secondary" />
+              <SocialIcon name="whatsapp" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-secondary" />
               <span>
                 {COMPANY.phones.map((phone) => (
                   <a key={phone.href} href={phone.href} className={`block ${linkClasses}`}>

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/useAuth';
-import { ALL_GUIDE_SPECIALTIES } from '../data/treatmentCostGuides';
 import { slugify } from '../lib/slug';
 import { specialtyIcon } from '../lib/specialtyIcons';
 import { MAIN_DEPARTMENTS, departmentDoctorDepartments } from '../lib/treatmentHospitals';
@@ -24,23 +23,8 @@ function doctorsLink(department) {
   return qs ? `/doctors?${qs}` : '/doctors';
 }
 
-// Cost: price tables exist per treatment guide, not per department, so each
-// department jumps to its matching guide's section on the Cost page (ids as
-// Cost.jsx gives them), or to the top of the page when it has none.
-const COST_GUIDE_FOR_DEPARTMENT = {
-  'Cardiology and Cardiac Surgery': 'Cardiac Surgery',
-  'Neurology and Neurosurgery': 'Neurosurgery',
-  'Oncology and Oncology Surgery': 'Oncology',
-  'Orthopedics and Joint Replacement': 'Orthopedics',
-  'Spine Surgery': 'Spine Surgery',
-  'Organ Transplant': 'Liver Transplant',
-  'IVF and Infertility': 'IVF',
-  'Gynaecology and Obstetrics': 'Gynaecology',
-};
-function costLink(department) {
-  const guide = COST_GUIDE_FOR_DEPARTMENT[department];
-  return guide && ALL_GUIDE_SPECIALTIES.includes(guide) ? `/cost#cost-${slugify(guide)}` : '/cost';
-}
+// Cost: the Cost page's department dropdown, preset to this department.
+const costLink = (department) => `/cost?department=${encodeURIComponent(department)}`;
 
 // labelKey rather than a literal: the label is resolved at render time so it
 // re-renders in the new language the moment the switcher changes it.
@@ -265,19 +249,13 @@ export default function Navbar() {
           />
         </NavLink>
 
-        {/* The full desktop treatment (nav links, book-consultation, login/
-            language) needs real estate none of the default Tailwind
-            breakpoints happen to guarantee — xl (1280px) and even 2xl
-            (1536px) aren't consistently wide enough for the logo, the nav
-            row, and the right-hand cluster to sit on one line, which is
-            what was pushing the language switcher half off-screen and
-            crushing the gap next to the logo. This custom, wider threshold
-            (and the matching one below on the mobile-menu toggle) is sized
-            with enough margin that the row has room to breathe rather than
-            just barely fitting. Below it, the hamburger menu's dropdown
-            carries every link (`links`, not just the front row's
-            `primaryLinks`) plus the same actions, so nothing is lost. */}
-        <nav className="hidden items-center gap-space-2xs min-[1400px]:flex">
+        {/* Staged so the nav links stay visible on ordinary laptop widths
+            (1024px+ — e.g. a 1366px or 125%-scaled screen at 100% zoom):
+            nav links + Book Consultation from lg; Log In and the language
+            switcher from xl. Between lg and xl the hamburger stays, and its
+            dropdown carries every link plus those actions, so nothing is
+            lost. */}
+        <nav className="hidden items-center gap-space-2xs lg:flex">
           {primaryLinks.map((link) =>
             link.menuLink ? (
               <TreatmentsMenuItem key={link.to} {...link} />
@@ -288,7 +266,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-space-sm">
-          <form onSubmit={handleSearch} className="relative hidden min-[1800px]:block">
+          <form onSubmit={handleSearch} className="relative hidden min-[1700px]:block">
             <Icon
               name="search"
               className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 !text-[20px] text-outline"
@@ -304,7 +282,7 @@ export default function Navbar() {
 
           <NavLink
             to="/contact"
-            className="hidden shrink-0 rounded-lg bg-secondary px-space-md py-space-xs text-label-md whitespace-nowrap text-on-secondary shadow-sm transition-colors hover:bg-secondary-fixed-dim hover:text-on-secondary-fixed min-[1400px]:inline-flex"
+            className="hidden shrink-0 rounded-lg bg-secondary px-space-md py-space-xs text-label-md whitespace-nowrap text-on-secondary shadow-sm transition-colors hover:bg-secondary-fixed-dim hover:text-on-secondary-fixed lg:inline-flex"
           >
             {t('nav.bookConsultation')}
           </NavLink>
@@ -314,7 +292,7 @@ export default function Navbar() {
           ) : (
             <NavLink
               to="/login"
-              className="hidden shrink-0 items-center gap-space-3xs rounded-lg px-space-sm py-space-xs text-label-md whitespace-nowrap text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface min-[1400px]:inline-flex"
+              className="hidden shrink-0 items-center gap-space-3xs rounded-lg px-space-sm py-space-xs text-label-md whitespace-nowrap text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface xl:inline-flex"
             >
               <Icon name="login" className="!text-[18px]" />
               {t('nav.logIn')}
@@ -324,11 +302,11 @@ export default function Navbar() {
           {/* Hidden below the same threshold as the rest of the desktop
               controls — the mobile menu carries its own copy so the bar
               stays uncluttered. */}
-          <LanguageSwitcher className="hidden min-[1400px]:block" />
+          <LanguageSwitcher className="hidden xl:block" />
 
           <button
             type="button"
-            className="text-primary min-[1400px]:hidden"
+            className="text-primary xl:hidden"
             aria-label={t('nav.toggleMenu')}
             onClick={() => setMenuOpen((open) => !open)}
           >
@@ -338,7 +316,7 @@ export default function Navbar() {
       </div>
 
       {menuOpen && (
-        <nav className="flex flex-col gap-space-xs border-t border-outline-variant/20 bg-surface px-space-md py-space-md min-[1400px]:hidden">
+        <nav className="flex flex-col gap-space-xs border-t border-outline-variant/20 bg-surface px-space-md py-space-md xl:hidden">
           {/* Phones have no hover, so the treatments list sits indented
               under Hospitals, Doctors and Cost instead of in a dropdown. */}
           {links.map(({ menuLink, ...link }) => (

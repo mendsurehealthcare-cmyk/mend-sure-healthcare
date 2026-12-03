@@ -125,6 +125,29 @@ export const MAIN_DEPARTMENTS = SEARCH_DEPARTMENTS.filter(
   (name) => !Object.values(SUB_DEPARTMENTS).some((subs) => name in subs)
 );
 
+// Price tables exist per treatment guide, not per department: the guide
+// whose prices a department (or sub-department) shows on the Cost page.
+// Departments missing here have no price list yet.
+export const COST_GUIDE_FOR_DEPARTMENT = {
+  'Cardiology and Cardiac Surgery': 'Cardiac Surgery',
+  Cardiology: 'Cardiac Surgery',
+  'Cardiac Surgery': 'Cardiac Surgery',
+  'Neurology and Neurosurgery': 'Neurosurgery',
+  Neurosurgery: 'Neurosurgery',
+  'Oncology and Oncology Surgery': 'Oncology',
+  'Medical Oncology': 'Oncology',
+  'Oncology Surgery': 'Oncology',
+  'Oncology Radiation': 'Oncology',
+  'Orthopedics and Joint Replacement': 'Orthopedics',
+  Orthopaedics: 'Orthopedics',
+  'Spine Surgery': 'Spine Surgery',
+  'Organ Transplant': 'Liver Transplant',
+  'Liver Transplant': 'Liver Transplant',
+  Haematology: 'Bone Marrow',
+  'IVF and Infertility': 'IVF',
+  'Gynaecology and Obstetrics': 'Gynaecology',
+};
+
 // A department's doctor-directory `department` values (for /doctors links).
 export const departmentDoctorDepartments = (name) => DEPARTMENT_DOCTORS[name]?.departments || [];
 

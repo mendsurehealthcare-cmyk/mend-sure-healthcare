@@ -10,6 +10,7 @@ import Autocomplete from '../components/Autocomplete';
 import SocialIcon from '../components/SocialIcon';
 import Button from '../components/Button';
 import Icon from '../components/Icon';
+import SpecialtyArt from '../components/SpecialtyArt';
 import SectionHeading from '../components/SectionHeading';
 import FaqAccordion from '../components/FaqAccordion';
 import CardMedia from '../components/CardMedia';
@@ -64,6 +65,14 @@ const HOME_TESTIMONIAL_NAMES = [
   'Mr. Muthanna Mohammed Abbas Al Ghburi',
 ];
 
+// Specialty cards with no treatment guide yet — they open the matching
+// department's hospitals list instead.
+const EXTRA_SPECIALTY_LINKS = {
+  'Weight Loss Surgery': '/hospitals/treatment/bariatric-surgery',
+  'Kidney Transplant': '/hospitals/treatment/kidney-transplant',
+  'Cosmetic Surgery': '/hospitals/treatment/cosmetic-and-plastic-surgery',
+};
+
 export default function Home() {
   const { t } = useTranslation();
   // pageSize=300 for the same reason as doctors below: several featured
@@ -85,7 +94,7 @@ export default function Home() {
   // happens to have a treatments-table row — the three that used to appear
   // here (Bariatric Surgery, Dental, Transplant) were leftover placeholder
   // rows, not a considered list of the site's core specialties.
-  const specialties = ALL_GUIDE_SPECIALTIES;
+  const specialties = [...ALL_GUIDE_SPECIALTIES, ...Object.keys(EXTRA_SPECIALTY_LINKS)];
 
   // Derived from live data rather than hardcoded: the API filters city with an
   // exact match, so a chip for a city we have no hospitals in would dead-end.
@@ -241,12 +250,15 @@ export default function Home() {
             {specialties.map((specialty) => (
               <Link
                 key={specialty}
-                to={`/treatments?specialty=${encodeURIComponent(specialty)}`}
+                to={
+                  EXTRA_SPECIALTY_LINKS[specialty] ||
+                  `/treatments?specialty=${encodeURIComponent(specialty)}`
+                }
                 className="group relative flex items-center gap-space-md overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest px-space-md py-space-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-secondary/40 hover:shadow-lg"
               >
                 <span className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-secondary transition-transform duration-300 group-hover:scale-y-100" />
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary-fixed to-secondary/20 text-primary transition-colors duration-300 group-hover:from-secondary group-hover:to-secondary group-hover:text-on-secondary">
-                  <Icon name={specialtyIcon(specialty)} className="!text-[22px]" />
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110">
+                  <SpecialtyArt specialty={specialty} className="h-12 w-12" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <h3 className="truncate text-body-lg font-bold text-primary">{specialty}</h3>
